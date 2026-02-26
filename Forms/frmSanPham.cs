@@ -132,11 +132,11 @@ namespace BTH1.Forms
             {
                 string fileName = Path.GetFileNameWithoutExtension(openFileDialog.FileName);
                 string ext = Path.GetExtension(openFileDialog.FileName);
-                string fileSavePath = Path.Combine(imagesFolder, fileName.GenerateSlug() + ext);
-                File.Copy(openFileDialog.FileName, fileSavePath, true);
+                //string fileSavePath = Path.Combine(imagesFolder, fileName.GenerateSlug() + ext);
+                //File.Copy(openFileDialog.FileName, fileSavePath, true);
                 id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
                 SanPham sp = context.SanPham.Find(id);
-                sp.HinhAnh = fileName.GenerateSlug() + ext;
+                //sp.HinhAnh = fileName.GenerateSlug() + ext;
                 context.SanPham.Update(sp);
                 context.SaveChanges();
                 frmSanPham_Load(sender, e);
@@ -188,7 +188,7 @@ DialogResult.Yes)
                 if (xuLyThem)
                 {
                     SanPham sp = new SanPham();
-                    sp.LoaiSanPham = cboLoaiSanPham;
+                    //sp.LoaiSanPham = cboLoaiSanPham;
                     
                     context.SaveChanges();
                 }
